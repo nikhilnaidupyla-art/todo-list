@@ -1,0 +1,260 @@
+/* ===== Reset & Base ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #6a5acd, #9370db, #8a2be2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== App Card ===== */
+.app {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  color: #222;
+}
+
+/* ===== Input Area ===== */
+.input-area {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.input-area button {
+  background-color: #6a5acd;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.input-area button:hover {
+  background-color: #7b68ee;
+}
+
+/* ===== Stats Section ===== */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  background: #f9f9f9;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+.stats div {
+  text-align: center;
+}
+
+.stats span {
+  font-weight: 600;
+  color: #6a5acd;
+  font-size: 1.1rem;
+}
+
+/* ===== Filters ===== */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.filter-btn {
+  border: 1px solid #6a5acd;
+  background: white;
+  color: #6a5acd;
+  padding: 6px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: #6a5acd;
+  color: white;
+}
+
+/* ===== Task List ===== */
+.task-list {
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+  padding: 0;
+}
+
+.task-list li {
+  background: #fafafa;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #eee;
+  transition: transform 0.2s ease;
+}
+/* ===== Checkbox Styling ===== */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.task-item input[type="checkbox"] {
+  accent-color: #6a5acd;  /* purple check color */
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  transform: scale(1.1);
+}
+
+.task-list li.completed span {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.task-list li:hover {
+  transform: translateY(-2px);
+}
+
+.task-list li.completed span {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.task-list span {
+  flex: 1;
+  text-align: left;
+  cursor: pointer;
+}
+
+.task-list button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: #ff5c5c;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+  color: #777;
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
+/* ===== Clear All Button ===== */
+.clear-btn {
+  width: 100%;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 12px 0;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.clear-btn:hover {
+  background: #ff3333;
+}
+
+/* ===== Scrollbar ===== */
+.task-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.task-list::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 450px) {
+  .app {
+    width: 90%;
+  }
+}
+
+/* ===== Edit Mode ===== */
+.edit-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.save-btn, .cancel-btn {
+  border: none;
+  background: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.save-btn:hover {
+  color: #28a745; /* green */
+  transform: scale(1.1);
+}
+
+.cancel-btn:hover {
+  color: #ff4d4d; /* red */
+  transform: scale(1.1);
+}
+
+/* Align the edit/delete buttons nicely */
+.task-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ===== Disabled Edit Button ===== */
+.edit-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
